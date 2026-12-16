@@ -1,0 +1,3878 @@
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#191817">
+<title>Memory Lane</title>
+
+<style>
+:root {
+  --bg: #191817;
+  --panel: #242220;
+  --panel2: #2d2925;
+  --gold: #c5a36b;
+  --gold-light: #e0c99b;
+  --cream: #e9dfcf;
+  --muted: #a99c8b;
+  --border: rgba(197,163,107,.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: Georgia, serif;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* COPERTINA */
+
+#cover {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background:
+    radial-gradient(ellipse at center, #35302a 0%, #191817 75%);
+  perspective: 1200px;
+}
+
+.cover-book {
+  width: min(440px, 100%);
+  min-height: 680px;
+  max-height: 90vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 22px;
+  background:
+    linear-gradient(135deg, #34302b, #1d1b19 55%, #302820);
+  border: 2px solid #9c8050;
+  border-radius: 5px 18px 18px 5px;
+  box-shadow:
+    12px 15px 35px #000,
+    inset 7px 0 12px #0005,
+    inset 0 0 35px #c5a36b12;
+  transition: transform 1s ease, opacity 1s ease;
+}
+
+.cover-book:before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--gold);
+  pointer-events: none;
+  opacity: .7;
+}
+
+.cover-book.opening {
+  transform: rotateY(-95deg);
+  opacity: 0;
+}
+
+.cover-decoration {
+  width: 100%;
+  max-width: 340px;
+  height: 190px;
+  margin: 12px 0;
+}
+
+.cover-title {
+  color: var(--gold-light);
+  font-size: clamp(35px, 9vw, 52px);
+  letter-spacing: 5px;
+  font-weight: normal;
+  margin: 20px 0 8px;
+  text-shadow: 0 2px 12px #000;
+}
+
+.cover-subtitle {
+  color: #c9b99e;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.cover-small {
+  color: var(--gold);
+  font-size: 13px;
+  font-style: italic;
+  margin-top: 35px;
+}
+
+.gold-button {
+  background: linear-gradient(135deg, #d6bd8b, #987747);
+  color: #211d18;
+  border: 1px solid #e1c999;
+  padding: 14px 26px;
+  border-radius: 3px;
+  letter-spacing: 2px;
+  margin-top: 28px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+/* APP */
+
+#app {
+  display: none;
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+.app-header {
+  padding: 25px 18px 15px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  background: #1d1b19;
+}
+
+.app-header h1 {
+  color: var(--gold-light);
+  font-size: 29px;
+  font-weight: normal;
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+.app-header p {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin: 8px 0 0;
+}
+
+.navigation {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  background: #201e1c;
+}
+
+.navigation button {
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 10px 13px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.navigation button.active {
+  background: #40372b;
+  color: var(--gold-light);
+  border-color: var(--gold);
+}
+
+.view {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 22px 15px;
+}
+
+.section-title {
+  color: var(--gold-light);
+  font-weight: normal;
+  font-size: 25px;
+  margin: 8px 0 20px;
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.gold-line {
+  height: 1px;
+  background: var(--border);
+  margin: 22px 0;
+}
+
+/* BUTTONS */
+
+.action-button {
+  background: #393027;
+  color: var(--gold-light);
+  border: 1px solid var(--border);
+  padding: 11px 15px;
+  border-radius: 3px;
+  margin: 4px 3px 4px 0;
+  font-size: 13px;
+}
+
+.action-button.primary {
+  background: linear-gradient(135deg, #b99a65, #80633b);
+  color: #171411;
+  border-color: #d3b77f;
+}
+
+.action-button.danger {
+  color: #e5a5a0;
+  border-color: #80504b;
+}
+
+.action-button:active {
+  opacity: .7;
+}
+
+/* FORM */
+
+.form-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 5px;
+}
+
+.form-panel label {
+  display: block;
+  color: var(--gold-light);
+  font-size: 13px;
+  margin: 14px 0 7px;
+}
+
+.form-panel input,
+.form-panel textarea,
+.form-panel select {
+  width: 100%;
+  background: #171615;
+  color: var(--cream);
+  border: 1px solid #554735;
+  padding: 12px;
+  border-radius: 3px;
+  outline: none;
+  font-size: 15px;
+}
+
+.form-panel textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-panel input:focus,
+.form-panel textarea:focus {
+  border-color: var(--gold);
+}
+
+/* DIARIO */
+
+.memory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.memory-preview {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 17px;
+  border-radius: 4px;
+}
+
+.memory-date {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.preview-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.preview-photos img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  border: 5px solid #e1d6c3;
+  box-shadow: 0 3px 8px #0008;
+}
+
+.preview-photos img:first-child:last-child {
+  grid-column: 1 / -1;
+  height: 230px;
+  object-fit: contain;
+}
+
+.memory-preview h3 {
+  color: var(--gold-light);
+  font-weight: normal;
+  font-size: 21px;
+}
+
+.memory-preview p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* PAGINA DEL DIARIO */
+
+.diary-page {
+  position: relative;
+  background:
+    linear-gradient(135deg, #332e27, #24211e);
+  border: 1px solid var(--gold);
+  padding: 22px 16px;
+  min-height: 700px;
+  margin: 15px 0;
+  box-shadow: 0 8px 25px #0008;
+  overflow: hidden;
+}
+
+.page-heading {
+  text-align: center;
+  color: var(--gold-light);
+  font-size: 24px;
+  font-weight: normal;
+  margin: 8px 0;
+}
+
+.page-date {
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+.page-description {
+  color: #e4d7c3;
+  line-height: 1.8;
+  font-size: 15px;
+  white-space: pre-wrap;
+  margin: 20px 5px;
+}
+
+.song-box {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 15px 5px;
+  margin: 20px 0;
+  color: var(--gold-light);
+}
+
+.song-box small {
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+
+.song-box a {
+  color: var(--gold-light);
+}
+
+/* FOTO MODIFICABILI */
+
+.photo-stage {
+  position: relative;
+  min-height: 720px;
+  background:
+    radial-gradient(ellipse at center, #3a3229 0%, #26221e 75%);
+  border: 1px solid #806943;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.editable-photo {
+  position: absolute;
+  z-index: 2;
+  background: #e8dfd0;
+  padding: 6px;
+  box-shadow: 0 5px 15px #0009;
+  touch-action: none;
+  user-select: none;
+}
+
+.editable-photo img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.photo-caption {
+  color: #4a4034;
+  font-size: 11px;
+  text-align: center;
+  padding: 5px 0 2px;
+  font-style: italic;
+}
+
+.photo-delete {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  background: #583b32;
+  color: white;
+  border: 1px solid #c5a36b;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  z-index: 8;
+}
+
+.resize-handle {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  right: -7px;
+  bottom: -7px;
+  background: var(--gold);
+  border: 2px solid #29221a;
+  border-radius: 50%;
+  z-index: 5;
+  touch-action: none;
+}
+
+#drawingCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+  touch-action: none;
+}
+
+#drawingCanvas.drawing {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.drawing-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+  align-items: center;
+}
+
+.drawing-tools input {
+  max-width: 70px;
+}
+
+.drawing-tools label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* LETTERE */
+
+.letter-card {
+  background: #28231f;
+  border: 1px solid var(--border);
+  padding: 18px;
+  margin: 12px 0;
+}
+
+.letter-card h3 {
+  color: var(--gold-light);
+  font-weight: normal;
+}
+
+.letter-card p {
+  white-space: pre-wrap;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* FIORI DECORATIVI */
+
+.flower-corner {
+  position: absolute;
+  width: 100px;
+  opacity: .65;
+  pointer-events: none;
+}
+
+.flower-top {
+  top: 0;
+  left: 0;
+}
+
+.flower-bottom {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 45px 15px;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.small-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (min-width: 650px) {
+  .view {
+    padding: 30px;
+  }
+
+  .photo-stage {
+    min-height: 850px;
+  }
+
+  .cover-book {
+    min-height: 740px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DECORAZIONE FLOREALE -->
+
+<svg id="flowerTemplate" style="display:none" viewBox="0 0 200 200">
+<defs>
+<linearGradient id="goldGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#f2dca8"/>
+<stop offset="50%" stop-color="#c5a36b"/>
+<stop offset="100%" stop-color="#80613a"/>
+</linearGradient>
+</defs>
+<g fill="none" stroke="url(#goldGradient)" stroke-width="1.5">
+<path d="M5 195 Q45 150 35 100 Q25 60 65 15"/>
+<path d="M35 100 Q75 90 90 50"/>
+<path d="M27 130 Q70 130 105 100"/>
+<path d="M45 75 Q15 50 20 25"/>
+<path d="M60 155 Q105 155 140 120"/>
+<path d="M65 15 Q95 25 110 5"/>
+<path d="M90 50 Q120 55 130 30"/>
+<path d="M105 100 Q135 90 155 60"/>
+<path d="M140 120 Q165 115 180 90"/>
+<path d="M35 100 Q10 75 5 55"/>
+<path d="M35 100 Q65 75 70 45"/>
+<path d="M60 155 Q35 135 15 145"/>
+<path d="M105 100 Q95 125 80 135"/>
+<path d="M140 120 Q130 145 145 165"/>
+</g>
+<g fill="none" stroke="url(#goldGradient)" stroke-width="1.2">
+<path d="M35 100 Q5 75 5 55 Q35 65 35 100Z"/>
+<path d="M35 100 Q65 75 70 45 Q40 65 35 100Z"/>
+<path d="M60 155 Q35 135 15 145 Q35 165 60 155Z"/>
+<path d="M90 50 Q120 55 130 30 Q100 30 90 50Z"/>
+<path d="M105 100 Q135 90 155 60 Q125 65 105 100Z"/>
+<path d="M140 120 Q165 115 180 90 Q150 90 140 120Z"/>
+<path d="M65 15 Q95 25 110 5 Q80 0 65 15Z"/>
+</g>
+<g transform="translate(65 15)" stroke="url(#goldGradient)" fill="none" stroke-width="1.2">
+<ellipse cx="0" cy="-9" rx="5" ry="10"/>
+<ellipse cx="9" cy="0" rx="5" ry="10" transform="rotate(90 9 0)"/>
+<ellipse cx="0" cy="9" rx="5" ry="10"/>
+<ellipse cx="-9" cy="0" rx="5" ry="10" transform="rotate(90 -9 0)"/>
+<circle r="4"/>
+</g>
+<g transform="translate(130 30)" stroke="url(#goldGradient)" fill="none" stroke-width="1">
+<ellipse cy="-7" rx="4" ry="8"/>
+<ellipse cx="7" rx="4" ry="8" transform="rotate(90 7 0)"/>
+<ellipse cy="7" rx="4" ry="8"/>
+<ellipse cx="-7" rx="4" ry="8" transform="rotate(90 -7 0)"/>
+<circle r="3"/>
+</g>
+<g fill="#c5a36b">
+<circle cx="90" cy="50" r="2"/>
+<circle cx="155" cy="60" r="2"/>
+<circle cx="105" cy="100" r="2"/>
+<circle cx="145" cy="165" r="2"/>
+</g>
+</svg>
+
+<!-- COPERTINA -->
+
+<section id="cover">
+  <div class="cover-book" id="coverBook">
+
+    <svg class="cover-decoration" viewBox="0 0 200 200">
+      <use href="#flowerTemplate"></use>
+    </svg>
+
+    <h1 class="cover-title">MEMORY<br>LANE</h1>
+    <p class="cover-subtitle">A collection of little moments</p>
+
+    <svg class="cover-decoration" viewBox="0 0 200 200" style="transform:rotate(180deg)">
+      <use href="#flowerTemplate"></use>
+    </svg>
+
+    <p class="cover-small">Every picture tells a story.</p>
+
+    <button class="gold-button" id="openDiary">
+      Open my diary
+    </button>
+
+  </div>
+</section>
+
+<!-- APPLICAZIONE -->
+
+<main id="app">
+
+<header class="app-header">
+  <h1>MEMORY LANE</h1>
+  <p>YOUR PERSONAL COLLECTION OF MEMORIES</p>
+</header>
+
+<nav class="navigation">
+  <button class="active" data-view="diary">📖 Diario</button>
+  <button data-view="months">🗓️ Mesi</button>
+  <button data-view="letters">✉️ Lettere</button>
+  <button data-view="random">🌙 Ricordo casuale</button>
+  <button data-view="backup">💾 Backup</button>
+</nav>
+
+<!-- DIARIO -->
+
+<section id="diaryView" class="view">
+
+  <h2 class="section-title">My memories</h2>
+
+  <p class="muted">
+    Tutti i tuoi momenti, dal primo all'ultimo.
+    Ogni fotografia custodisce una piccola storia.
+  </p>
+
+  <button class="action-button primary" id="newMemory">
+    + Aggiungi un ricordo
+  </button>
+
+  <div id="memoryForm" class="form-panel" hidden>
+
+    <h3 style="color:var(--gold-light);font-weight:normal">
+      A new memory
+    </h3>
+
+    <form id="createMemoryForm">
+
+      <label>Titolo del ricordo</label>
+      <input id="memoryTitle" placeholder="Un giorno speciale...">
+
+      <label>Data</label>
+      <input id="memoryDate" type="date" required>
+
+      <label>Ora</label>
+      <input id="memoryTime" type="time" required>
+
+      <label>Le tue fotografie</label>
+      <input id="memoryPhotos" type="file" accept="image/*" multiple required>
+
+      <p class="small-note">
+        Puoi selezionare tutte le fotografie che desideri.
+      </p>
+
+      <label>Racconta questo momento</label>
+      <textarea id="memoryDescription" placeholder="Cosa stavi facendo? Come ti sentivi?"></textarea>
+
+      <label>La canzone del momento 🎵</label>
+      <input id="songTitle" placeholder="Titolo della canzone">
+
+      <label>Artista</label>
+      <input id="songArtist" placeholder="Nome dell'artista">
+
+      <label>Link della canzone</label>
+      <input id="songLink" type="url" placeholder="https://...">
+
+      <label>Il tuo stato d'animo</label>
+      <select id="memoryMood">
+        <option value="">Scegli un'emozione</option>
+        <option>Felice</option>
+        <option>Serena</option>
+        <option>Grata</option>
+        <option>Emozionata</option>
+        <option>Triste</option>
+        <option>Nostalgica</option>
+        <option>Innamorata</option>
+        <option>Spensierata</option>
+        <option>Avventurosa</option>
+        <option>Altro</option>
+      </select>
+
+      <button class="action-button primary" type="submit">
+        Salva nel diario
+      </button>
+
+      <button class="action-button" type="button" id="cancelMemory">
+        Annulla
+      </button>
+
+    </form>
+  </div>
+
+  <div class="gold-line"></div>
+
+  <div id="memoryList" class="memory-list"></div>
+
+</section>
+
+<!-- MESI -->
+
+<section id="monthsView" class="view" hidden>
+
+  <h2 class="section-title">Our months together</h2>
+
+  <p class="muted">
+    Rivivi i tuoi ricordi mese dopo mese.
+  </p>
+
+  <div class="form-panel">
+    <label>Seleziona un mese</label>
+    <select id="monthSelect"></select>
+  </div>
+
+  <div id="monthMemories" class="memory-list"></div>
+
+</section>
+
+<!-- LETTERE -->
+
+<section id="lettersView" class="view" hidden>
+
+  <h2 class="section-title">Letters to the future</h2>
+
+  <p class="muted">
+    Scrivi qualcosa a te stessa.
+    Alcune lettere potranno essere aperte soltanto nella data che sceglierai.
+  </p>
+
+  <div class="form-panel">
+
+    <h3 style="color:var(--gold-light);font-weight:normal">
+      A letter for tomorrow
+      </h3>
+
+    <form id="letterForm">
+
+      <label>Titolo</label>
+      <input id="letterTitle" placeholder="Cara me del futuro...">
+
+      <label>Data di apertura</label>
+      <input id="letterDate" type="date" required>
+
+      <label>La tua lettera</label>
+      <textarea id="letterContent" required placeholder="Scrivi tutto quello che vuoi ricordare..."></textarea>
+
+      <button class="action-button primary" type="submit">
+        Sigilla la lettera
+      </button>
+
+    </form>
+  </div>
+
+  <div id="letterList"></div>
+
+</section>
+
+<!-- RICORDO CASUALE -->
+
+<section id="randomView" class="view" hidden>
+
+  <h2 class="section-title">A little surprise</h2>
+
+  <p class="muted">
+    A volte è bello tornare indietro senza sapere dove ci porterà un ricordo.
+  </p>
+
+  <button class="action-button primary" id="randomButton">
+    ✨ Sorprendimi
+  </button>
+
+  <div id="randomMemory"></div>
+
+  <div class="gold-line"></div>
+
+  <h3 style="color:var(--gold-light);font-weight:normal">
+    On this day
+  </h3>
+
+  <p class="muted">
+    Ricordi scattati nello stesso giorno e mese negli anni precedenti.
+  </p>
+
+  <div id="onThisDay"></div>
+
+</section>
+
+<!-- BACKUP -->
+
+<section id="backupView" class="view" hidden>
+
+  <h2 class="section-title">Keep your memories safe</h2>
+
+  <p class="muted">
+    Puoi esportare i tuoi ricordi, le fotografie, le lettere e le annotazioni in un archivio di backup.
+  </p>
+
+  <div class="form-panel">
+
+    <h3 style="color:var(--gold-light);font-weight:normal">
+      Esporta il diario
+    </h3>
+
+    <button class="action-button primary" id="exportBackup">
+      ↓ Esporta tutti i ricordi
+    </button>
+
+    <div class="gold-line"></div>
+
+    <h3 style="color:var(--gold-light);font-weight:normal">
+      Ripristina il diario
+    </h3>
+
+    <p class="small-note">
+      Seleziona un backup precedentemente esportato.
+      Il ripristino aggiungerà i ricordi all'archivio esistente.
+    </p>
+
+    <input id="importBackup" type="file" accept=".json,application/json">
+
+    <button class="action-button" id="importButton">
+      Ripristina backup
+    </button>
+
+    <p id="backupStatus" class="small-note"></p>
+
+  </div>
+
+  <p class="small-note">
+    I dati vengono conservati nel browser dell'iPad.
+    Se cancelli i dati del browser o cambi dispositivo,
+    potresti perderli: conserva sempre una copia del backup.
+  </p>
+
+</section>
+
+<!-- DETTAGLIO RICORDO -->
+
+<section id="detailView" class="view" hidden>
+
+  <button class="action-button" id="backToDiary">
+    ← Torna al diario
+  </button>
+
+  <div id="detailContent"></div>
+
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+/* DATABASE */
+
+const DB_NAME = "MemoryLaneDatabase";
+const DB_VERSION = 1;
+
+let db;
+
+function openDatabase() {
+  return new Promise((resolve, reject) => {
+
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+    request.onupgradeneeded = () => {
+
+      const database = request.result;
+
+      if (!database.objectStoreNames.contains("memories")) {
+        database.createObjectStore("memories", {
+          keyPath: "id"
+        });
+      }
+
+      if (!database.objectStoreNames.contains("letters")) {
+        database.createObjectStore("letters", {
+          keyPath: "id"
+        });
+      }
+
+    };
+
+    request.onsuccess = () => {
+      db = request.result;
+      resolve(db);
+    };
+
+    request.onerror = () => reject(request.error);
+
+  });
+}
+
+function saveRecord(store, record) {
+  return new Promise((resolve, reject) => {
+
+    const tx = db.transaction(store, "readwrite");
+
+    tx.objectStore(store).put(record);
+
+    tx.oncomplete = () => resolve();
+
+    tx.onerror = () => reject(tx.error);
+
+  });
+}
+
+function getAllRecords(store) {
+  return new Promise((resolve, reject) => {
+
+    const tx = db.transaction(store, "readonly");
+    const request = tx.objectStore(store).getAll();
+
+    request.onsuccess = () => resolve(request.result);
+
+    request.onerror = () => reject(request.error);
+
+  });
+}
+
+function deleteRecord(store, id) {
+  return new Promise((resolve, reject) => {
+
+    const tx = db.transaction(store, "readwrite");
+
+    tx.objectStore(store).delete(id);
+
+    tx.oncomplete = () => resolve();
+
+    tx.onerror = () => reject(tx.error);
+
+  });
+}
+
+let memories = [];
+let letters = [];
+let currentMemory = null;
+let activeUrls = [];
+let drawingEnabled = false;
+let currentMonth = "";
+
+/* UTILITÀ */
+
+const $ = id => document.getElementById(id);
+
+function makeId() {
+  return crypto.randomUUID
+    ? crypto.randomUUID()
+    : Date.now() + "-" + Math.random().toString(36).slice(2);
+}
+
+function localDate() {
+  const d = new Date();
+
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
+function localTime() {
+  const d = new Date();
+
+  return [
+    String(d.getHours()).padStart(2, "0"),
+    String(d.getMinutes()).padStart(2, "0")
+  ].join(":");
+}
+
+function formatDate(date, time) {
+
+  const d = new Date((date || localDate()) + "T" + (time || "12:00"));
+
+  return d.toLocaleDateString("it-IT", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+}
+
+function createElement(tag, className, content) {
+  const element = document.createElement(tag);
+
+  if (className) element.className = className;
+
+  if (content !== undefined) element.textContent = content;
+
+  return element;
+}
+
+function clearUrls() {
+  activeUrls.forEach(url => URL.revokeObjectURL(url));
+  activeUrls = [];
+}
+
+function imageUrl(blob) {
+  const url = URL.createObjectURL(blob);
+  activeUrls.push(url);
+  return url;
+}
+
+/* APERTURA DIARIO */
+
+$("openDiary").addEventListener("click", async () => {
+
+  $("coverBook").classList.add("opening");
+
+  setTimeout(async () => {
+
+    $("cover").style.display = "none";
+    $("app").style.display = "block";
+
+    await refreshData();
+    showView("diary");
+
+  }, 750);
+
+});
+
+/* NAVIGAZIONE */
+
+function showView(name) {
+
+  const views = [
+    "diary",
+    "months",
+    "letters",
+    "random",
+    "backup",
+    "detail"
+  ];
+
+  views.forEach(view => {
+
+    const element = $(view + "View");
+
+    if (element) {
+      element.hidden = view !== name;
+    }
+
+  });
+
+  document.querySelectorAll(".navigation button").forEach(button => {
+
+    button.classList.toggle(
+      "active",
+      button.dataset.view === name
+    );
+
+  });
+
+  if (name === "diary") renderDiary();
+  if (name === "months") renderMonths();
+  if (name === "letters") renderLetters();
+  if (name === "random") renderOnThisDay();
+
+}
+
+document.querySelectorAll(".navigation button").forEach(button => {
+
+  button.addEventListener("click", () => {
+    showView(button.dataset.view);
+  });
+
+});
+
+/* CARICAMENTO DATI */
+
+async function refreshData() {
+
+  memories = await getAllRecords("memories");
+  letters = await getAllRecords("letters");
+
+  memories.sort((a, b) => {
+
+    const first = a.date + "T" + (a.time || "00:00");
+    const second = b.date + "T" + (b.time || "00:00");
+
+    return first.localeCompare(second);
+
+  });
+
+}
+
+/* NUOVO RICORDO */
+
+$("memoryDate").value = localDate();
+$("memoryTime").value = localTime();
+
+$("newMemory").addEventListener("click", () => {
+
+  $("memoryForm").hidden = false;
+
+  $("memoryForm").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+});
+
+$("cancelMemory").addEventListener("click", () => {
+  $("memoryForm").hidden = true;
+});
+
+function defaultLayout(index) {
+
+  const column = index % 2;
+  const row = Math.floor(index / 2);
+
+  return {
+    x: column === 0 ? 4 : 52,
+    y: 4 + row * 32,
+    w: 43,
+    rotation: column === 0 ? -2 : 2
+  };
+
+}
+  $("createMemoryForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  const files = Array.from($("memoryPhotos").files || [])
+    .filter(file => file.type.startsWith("image/"));
+
+  if (!files.length) {
+    alert("Seleziona almeno una fotografia.");
+    return;
+  }
+
+  const photos = files.map((file, index) => ({
+
+    id: makeId(),
+
+    name: file.name || "Fotografia",
+
+    blob: file,
+
+    layout: defaultLayout(index)
+
+  }));
+
+  const memory = {
+
+    id: makeId(),
+
+    title: $("memoryTitle").value.trim(),
+
+    date: $("memoryDate").value,
+
+    time: $("memoryTime").value,
+
+    description: $("memoryDescription").value,
+
+    songTitle: $("songTitle").value.trim(),
+
+    songArtist: $("songArtist").value.trim(),
+
+    songLink: $("songLink").value.trim(),
+
+    mood: $("memoryMood").value,
+
+    photos,
+
+    annotation: null,
+
+    createdAt: Date.now()
+
+  };
+
+  try {
+
+    await saveRecord("memories", memory);
+
+    $("createMemoryForm").reset();
+
+    $("memoryDate").value = localDate();
+    $("memoryTime").value = localTime();
+
+    $("memoryForm").hidden = true;
+
+    await refreshData();
+
+    renderDiary();
+
+    alert("Il tuo ricordo è stato aggiunto al diario. 🖤");
+
+  } catch (error) {
+
+    alert("Non è stato possibile salvare il ricordo. Prova con fotografie più piccole.");
+
+  }
+
+});
+
+/* ANTEPRIMA RICORDI */
+
+function createMemoryPreview(memory) {
+
+  const card = createElement("article", "memory-preview");
+
+  const date = createElement(
+    "div",
+    "memory-date",
+    formatDate(memory.date, memory.time)
+  );
+
+  card.appendChild(date);
+
+  if (memory.title) {
+    card.appendChild(createElement("h3", "", memory.title));
+  }
+
+  const photos = createElement("div", "preview-photos");
+
+  memory.photos.slice(0, 4).forEach(photo => {
+
+    const img = document.createElement("img");
+
+    img.src = imageUrl(photo.blob);
+
+    img.alt = photo.name || "Ricordo";
+
+    photos.appendChild(img);
+
+  });
+
+  card.appendChild(photos);
+
+  if (memory.description) {
+
+    card.appendChild(
+      createElement("p", "", memory.description)
+    );
+
+  }
+
+  if (memory.songTitle) {
+
+    const song = createElement(
+      "p",
+      "",
+      "♫ " + memory.songTitle +
+      (memory.songArtist ? " — " + memory.songArtist : "")
+    );
+
+    song.style.color = "var(--gold-light)";
+
+    card.appendChild(song);
+
+  }
+
+  if (memory.mood) {
+
+    card.appendChild(
+      createElement("p", "small-note", "Mood: " + memory.mood)
+    );
+
+  }
+
+  const button = createElement(
+    "button",
+    "action-button primary",
+    "Apri questa pagina →"
+  );
+
+  button.addEventListener("click", () => {
+    openMemory(memory.id);
+  });
+
+  card.appendChild(button);
+
+  return card;
+
+}
+
+function renderDiary() {
+
+  clearUrls();
+
+  const list = $("memoryList");
+
+  list.replaceChildren();
+
+  if (!memories.length) {
+
+    const empty = createElement(
+      "div",
+      "empty-state",
+      "Your story begins here. ✨\n\nAggiungi il tuo primo ricordo e inizia a riempire le pagine di Memory Lane."
+    );
+
+    list.appendChild(empty);
+
+    return;
+
+  }
+
+  memories.forEach(memory => {
+
+    list.appendChild(createMemoryPreview(memory));
+
+  });
+
+}
+
+/* MESI */
+
+function renderMonths() {
+
+  clearUrls();
+
+  const select = $("monthSelect");
+
+  const previous = select.value;
+
+  const months = [...new Set(
+    memories.map(memory => memory.date.slice(0, 7))
+  )].sort();
+
+  select.replaceChildren();
+
+  if (!months.length) {
+
+    const option = new Option("Nessun ricordo disponibile", "");
+
+    select.add(option);
+
+    $("monthMemories").replaceChildren();
+
+    return;
+
+  }
+
+  months.forEach(month => {
+
+    const [year, number] = month.split("-");
+
+    const date = new Date(Number(year), Number(number) - 1, 1);
+
+    const label = date.toLocaleDateString("it-IT", {
+      month: "long",
+      year: "numeric"
+    });
+
+    select.add(new Option(label, month));
+
+  });
+
+  select.value = months.includes(previous)
+    ? previous
+    : months[months.length - 1];
+
+  renderSelectedMonth();
+
+}
+
+function renderSelectedMonth() {
+
+  clearUrls();
+
+  const selected = $("monthSelect").value;
+
+  const area = $("monthMemories");
+
+  area.replaceChildren();
+
+  const matching = memories.filter(memory =>
+    memory.date.startsWith(selected)
+  );
+
+  if (!matching.length) {
+
+    area.appendChild(
+      createElement("div", "empty-state", "Non ci sono ancora ricordi in questo mese.")
+    );
+
+    return;
+
+  }
+
+  matching.forEach(memory => {
+
+    area.appendChild(createMemoryPreview(memory));
+
+  });
+
+}
+
+$("monthSelect").addEventListener("change", renderSelectedMonth);
+
+/* PAGINA SINGOLA */
+
+async function openMemory(id) {
+
+  currentMemory = memories.find(memory => memory.id === id);
+
+  if (!currentMemory) return;
+
+  clearUrls();
+
+  drawingEnabled = false;
+
+  $("detailContent").replaceChildren();
+
+  const memory = currentMemory;
+
+  const heading = createElement(
+    "h2",
+    "section-title",
+    memory.title || "A little memory"
+  );
+
+  $("detailContent").appendChild(heading);
+
+  const page = createElement("article", "diary-page");
+
+  const flower1 = $("flowerTemplate").cloneNode(true);
+  flower1.removeAttribute("id");
+  flower1.classList.add("flower-corner", "flower-top");
+
+  const flower2 = $("flowerTemplate").cloneNode(true);
+  flower2.removeAttribute("id");
+  flower2.classList.add("flower-corner", "flower-bottom");
+
+  page.append(flower1, flower2);
+
+  page.appendChild(
+    createElement(
+      "div",
+      "page-heading",
+      memory.title || "A little memory"
+    )
+  );
+
+  page.appendChild(
+    createElement(
+      "div",
+      "page-date",
+      formatDate(memory.date, memory.time) +
+      (memory.time ? " · " + memory.time : "")
+    )
+  );
+
+  if (memory.description) {
+
+    page.appendChild(
+      createElement("div", "page-description", memory.description)
+    );
+
+  }
+
+  if (memory.mood) {
+
+    page.appendChild(
+      createElement("div", "page-date", "MOOD · " + memory.mood)
+    );
+
+  }
+
+  if (memory.songTitle) {
+
+    const song = createElement("div", "song-box");
+
+    song.appendChild(
+      createElement("small", "", "THE SOUNDTRACK OF THIS MOMENT")
+    );
+
+    song.appendChild(
+      createElement(
+        "div",
+        "",
+        "♫ " + memory.songTitle +
+        (memory.songArtist ? " — " + memory.songArtist : "")
+      )
+    );
+
+    if (memory.songLink) {
+
+      const link = createElement("a", "", "Apri la canzone ↗️");
+
+      link.href = memory.songLink;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      song.appendChild(link);
+
+    }
+
+    page.appendChild(song);
+
+  }
+
+  const stage = createElement("div", "photo-stage");
+
+  const photoRows = Math.ceil(memory.photos.length / 2);
+
+  stage.style.minHeight =
+    Math.max(720, photoRows * 270 + 250) + "px";
+
+  memory.photos.forEach(photo => {
+
+    const frame = createElement("div", "editable-photo");
+
+    frame.dataset.photoId = photo.id;
+
+    const layout = photo.layout || defaultLayout(0);
+
+    frame.style.left = layout.x + "%";
+    frame.style.top = layout.y + "%";
+    frame.style.width = layout.w + "%";
+    frame.style.transform = "rotate(" + (layout.rotation || 0) + "deg)";
+
+    const img = document.createElement("img");
+
+    img.src = imageUrl(photo.blob);
+    img.alt = photo.name || "Ricordo";
+
+    const caption = createElement(
+      "div",
+      "photo-caption",
+      photo.name || "A moment to remember"
+    );
+
+    const deleteButton = createElement(
+      "button",
+      "photo-delete",
+      "×"
+    );
+
+    deleteButton.addEventListener("click", async event => {
+
+      event.stopPropagation();
+      if (!confirm("Vuoi eliminare questa fotografia?")) return;
+
+      currentMemory.photos = currentMemory.photos.filter(
+        item => item.id !== photo.id
+      );
+
+      await saveRecord("memories", currentMemory);
+
+      await refreshData();
+
+      openMemory(id);
+
+    });
+
+    const resize = createElement("div", "resize-handle");
+
+    frame.append(img, caption, deleteButton, resize);
+
+    setupPhotoMovement(frame, photo, stage, resize);
+
+    stage.appendChild(frame);
+
+  });
+
+  const canvas = document.createElement("canvas");
+
+  canvas.id = "drawingCanvas";
+
+  stage.appendChild(canvas);
+
+  page.appendChild(stage);
+
+  const tools = createElement("div", "drawing-tools");
+
+  const drawButton = createElement(
+    "button",
+    "action-button",
+    "✍️ Scrivi a mano"
+  );
+
+  const eraserButton = createElement(
+    "button",
+    "action-button",
+    "Gomma"
+  );
+
+  const clearButton = createElement(
+    "button",
+    "action-button danger",
+    "Cancella scritte"
+  );
+
+  const colorInput = document.createElement("input");
+
+  colorInput.type = "color";
+  colorInput.value = "#e0c99b";
+
+  const sizeInput = document.createElement("input");
+
+  sizeInput.type = "range";
+  sizeInput.min = "1";
+  sizeInput.max = "15";
+  sizeInput.value = "3";
+
+  const sizeLabel = createElement("label", "", "Spessore");
+
+  tools.append(
+    drawButton,
+    eraserButton,
+    clearButton,
+    colorInput,
+    sizeLabel,
+    sizeInput
+  );
+
+  page.appendChild(tools);
+
+  $("detailContent").appendChild(page);
+
+  const instructions = createElement(
+    "p",
+    "small-note",
+    "Puoi trascinare le fotografie, ridimensionarle dal pallino nell'angolo e scrivere sulla pagina con Apple Pencil o con il dito."
+  );
+
+  $("detailContent").appendChild(instructions);
+
+  const addPhotoButton = createElement(
+    "button",
+    "action-button primary",
+    "+ Aggiungi altre fotografie"
+  );
+
+  const input = document.createElement("input");
+
+  input.type = "file";
+  input.accept = "image/*";
+  input.multiple = true;
+  input.hidden = true;
+
+  addPhotoButton.addEventListener("click", () => input.click());
+
+  input.addEventListener("change", async () => {
+
+    const files = Array.from(input.files || []);
+
+    const startingIndex = currentMemory.photos.length;
+
+    files.forEach((file, index) => {
+
+      if (!file.type.startsWith("image/")) return;
+
+      currentMemory.photos.push({
+
+        id: makeId(),
+
+        name: file.name || "Fotografia",
+
+        blob: file,
+
+        layout: defaultLayout(startingIndex + index)
+
+      });
+
+    });
+
+    await saveRecord("memories", currentMemory);
+
+    await refreshData();
+
+    openMemory(id);
+
+  });
+
+  $("detailContent").append(addPhotoButton, input);
+
+  const deleteMemory = createElement(
+    "button",
+    "action-button danger",
+    "Elimina questo ricordo"
+  );
+
+  deleteMemory.addEventListener("click", async () => {
+
+    if (!confirm("Vuoi eliminare definitivamente questo ricordo?")) return;
+
+    await deleteRecord("memories", id);
+
+    await refreshData();
+
+    showView("diary");
+
+  });
+
+  $("detailContent").appendChild(deleteMemory);
+
+  setupDrawing(
+    canvas,
+    stage,
+    memory,
+    drawButton,
+    eraserButton,
+    clearButton,
+    colorInput,
+    sizeInput
+  );
+
+  $("detailView").hidden = false;
+
+  document.querySelectorAll(".view").forEach(view => {
+
+    if (view.id !== "detailView") view.hidden = true;
+
+  });
+
+}
+
+/* MOVIMENTO E RIDIMENSIONAMENTO FOTO */
+
+function setupPhotoMovement(frame, photo, stage, resizeHandle) {
+
+  let startX = 0;
+  let startY = 0;
+  let initialX = 0;
+  let initialY = 0;
+  let initialWidth = 0;
+  let mode = "";
+
+  function getLayout() {
+    return photo.layout || (photo.layout = defaultLayout(0));
+  }
+
+  frame.addEventListener("pointerdown", event => {
+    if (event.target.closest("button")) return;
+
+    const rect = stage.getBoundingClientRect();
+
+    const layout = getLayout();
+
+    startX = event.clientX;
+    startY = event.clientY;
+
+    initialX = layout.x;
+    initialY = layout.y;
+    initialWidth = layout.w;
+
+    mode = "move";
+
+    frame.setPointerCapture(event.pointerId);
+
+  });
+
+  resizeHandle.addEventListener("pointerdown", event => {
+
+    event.stopPropagation();
+
+    const layout = getLayout();
+
+    startX = event.clientX;
+    startY = event.clientY;
+
+    initialWidth = layout.w;
+
+    mode = "resize";
+
+    frame.setPointerCapture(event.pointerId);
+
+  });
+
+  frame.addEventListener("pointermove", event => {
+
+    if (!mode) return;
+
+    const rect = stage.getBoundingClientRect();
+
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+
+    const layout = getLayout();
+
+    if (mode === "move") {
+
+      layout.x = Math.max(
+        0,
+        Math.min(95, initialX + dx / rect.width * 100)
+      );
+
+      layout.y = Math.max(
+        0,
+        Math.min(95, initialY + dy / rect.height * 100)
+      );
+
+      frame.style.left = layout.x + "%";
+      frame.style.top = layout.y + "%";
+
+    }
+
+    if (mode === "resize") {
+
+      layout.w = Math.max(
+        15,
+        Math.min(85, initialWidth + dx / rect.width * 100)
+      );
+
+      frame.style.width = layout.w + "%";
+
+    }
+
+  });
+
+  async function finishMovement() {
+
+    if (!mode) return;
+
+    mode = "";
+
+    try {
+      await saveRecord("memories", currentMemory);
+    } catch (error) {}
+
+  }
+
+  frame.addEventListener("pointerup", finishMovement);
+  frame.addEventListener("pointercancel", finishMovement);
+
+}
+
+/* SCRITTURA A MANO */
+
+function setupDrawing(
+  canvas,
+  stage,
+  memory,
+  drawButton,
+  eraserButton,
+  clearButton,
+  colorInput,
+  sizeInput
+) {
+
+  const ctx = canvas.getContext("2d");
+
+  let drawing = false;
+  let erasing = false;
+
+  function resizeCanvas() {
+
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+
+    const ratio = window.devicePixelRatio || 1;
+
+    const previous = canvas.toDataURL();
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    if (memory.annotation) {
+
+      const img = new Image();
+
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, width, height);
+      };
+
+      img.src = memory.annotation;
+
+    }
+
+  }
+
+  resizeCanvas();
+
+  function setDrawing(value) {
+
+    drawingEnabled = value;
+
+    canvas.classList.toggle("drawing", value);
+
+    drawButton.textContent = value
+      ? "✍️ Scrittura attiva"
+      : "✍️ Scrivi a mano";
+
+  }
+
+  drawButton.addEventListener("click", () => {
+
+    erasing = false;
+
+    setDrawing(!drawingEnabled);
+
+  });
+
+  eraserButton.addEventListener("click", () => {
+
+    erasing = true;
+
+    setDrawing(true);
+
+  });
+
+  function coordinates(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top
+    };
+
+  }
+
+  canvas.addEventListener("pointerdown", event => {
+
+    if (!drawingEnabled) return;
+
+    drawing = true;
+
+    canvas.setPointerCapture(event.pointerId);
+
+    const point = coordinates(event);
+
+    ctx.beginPath();
+
+    ctx.moveTo(point.x, point.y);
+
+  });
+
+  canvas.addEventListener("pointermove", event => {
+
+    if (!drawing || !drawingEnabled) return;
+
+    const point = coordinates(event);
+
+    ctx.globalCompositeOperation = erasing
+      ? "destination-out"
+      : "source-over";
+
+    ctx.strokeStyle = colorInput.value;
+
+    ctx.lineWidth = erasing
+      ? Number(sizeInput.value) * 4
+      : Number(sizeInput.value);
+
+    ctx.lineTo(point.x, point.y);
+
+    ctx.stroke();
+
+  });
+  async function finishDrawing() {
+
+    if (!drawing) return;
+
+    drawing = false;
+
+    ctx.closePath();
+
+    ctx.globalCompositeOperation = "source-over";
+
+    try {
+
+      memory.annotation = canvas.toDataURL("image/png");
+
+      await saveRecord("memories", memory);
+
+    } catch (error) {
+
+      alert("Non è stato possibile salvare le annotazioni.");
+
+    }
+
+  }
+
+  canvas.addEventListener("pointerup", finishDrawing);
+  canvas.addEventListener("pointercancel", finishDrawing);
+
+  clearButton.addEventListener("click", async () => {
+
+    if (!confirm("Vuoi cancellare tutte le scritte di questa pagina?")) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    memory.annotation = null;
+
+    await saveRecord("memories", memory);
+
+  });
+
+}
+
+/* TORNA AL DIARIO */
+
+$("backToDiary").addEventListener("click", async () => {
+
+  await refreshData();
+
+  showView("diary");
+
+});
+
+/* LETTERE */
+
+$("letterDate").value = localDate();
+
+$("letterForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  const letter = {
+
+    id: makeId(),
+
+    title: $("letterTitle").value.trim(),
+
+    date: $("letterDate").value,
+
+    content: $("letterContent").value,
+
+    createdAt: Date.now()
+
+  };
+
+  await saveRecord("letters", letter);
+
+  $("letterForm").reset();
+
+  $("letterDate").value = localDate();
+
+  letters = await getAllRecords("letters");
+
+  renderLetters();
+
+});
+
+function renderLetters() {
+
+  const area = $("letterList");
+
+  area.replaceChildren();
+
+  letters.sort((a, b) => a.date.localeCompare(b.date));
+
+  if (!letters.length) {
+
+    area.appendChild(
+      createElement(
+        "div",
+        "empty-state",
+        "Le tue lettere per il futuro appariranno qui. 💌"
+      )
+    );
+
+    return;
+
+  }
+
+  letters.forEach(letter => {
+
+    const card = createElement("article", "letter-card");
+
+    const isOpen = letter.date <= localDate();
+
+    card.appendChild(
+      createElement(
+        "h3",
+        "",
+        letter.title || "A letter for the future"
+      )
+    );
+
+    card.appendChild(
+      createElement(
+        "p",
+        "small-note",
+        "Da aprire il " + formatDate(letter.date)
+      )
+    );
+
+    if (isOpen) {
+
+      card.appendChild(
+        createElement("p", "", letter.content)
+      );
+
+    } else {
+
+      card.appendChild(
+        createElement(
+          "p",
+          "",
+          "🔒 Questa lettera è ancora sigillata."
+        )
+      );
+
+    }
+
+    const button = createElement(
+      "button",
+      "action-button danger",
+      "Elimina lettera"
+    );
+
+    button.addEventListener("click", async () => {
+
+      if (!confirm("Vuoi eliminare questa lettera?")) return;
+
+      await deleteRecord("letters", letter.id);
+
+      letters = await getAllRecords("letters");
+
+      renderLetters();
+
+    });
+
+    card.appendChild(button);
+
+    area.appendChild(card);
+
+  });
+
+}
+
+/* RICORDO CASUALE */
+
+$("randomButton").addEventListener("click", () => {
+
+  if (!memories.length) {
+
+    $("randomMemory").textContent =
+      "Non hai ancora raccolto ricordi.";
+
+    return;
+
+  }
+
+  const memory = memories[
+    Math.floor(Math.random() * memories.length)
+  ];
+
+  clearUrls();
+
+  const area = $("randomMemory");
+
+  area.replaceChildren();
+
+  area.appendChild(createMemoryPreview(memory));
+
+});
+
+/* ON THIS DAY */
+
+function renderOnThisDay() {
+
+  clearUrls();
+
+  const area = $("onThisDay");
+
+  area.replaceChildren();
+
+  const today = localDate();
+
+  const todayMonthDay = today.slice(5);
+
+  const matching = memories.filter(memory =>
+    memory.date.slice(5) === todayMonthDay &&
+    memory.date !== today
+  );
+
+  if (!matching.length) {
+
+    area.appendChild(
+      createElement(
+        "div",
+        "empty-state",
+        "Non ci sono ancora ricordi degli anni precedenti in questa data. Torna qui in futuro. 🖤"
+      )
+      );
+
+    return;
+
+  }
+
+  matching.forEach(memory => {
+
+    area.appendChild(createMemoryPreview(memory));
+
+  });
+
+}
+
+/* BACKUP */
+
+function blobToDataURL(blob) {
+
+  return new Promise((resolve, reject) => {
+
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result);
+
+    reader.onerror = () => reject(reader.error);
+
+    reader.readAsDataURL(blob);
+
+  });
+
+}
+
+function dataURLToBlob(dataURL) {
+
+  const parts = dataURL.split(",");
+
+  const mime = parts[0].match(/:(.*?);/)[1];
+
+  const binary = atob(parts[1]);
+
+  const bytes = new Uint8Array(binary.length);
+
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+
+  return new Blob([bytes], { type: mime });
+
+}
+
+$("exportBackup").addEventListener("click", async () => {
+
+  const status = $("backupStatus");
+
+  status.textContent = "Preparazione del backup...";
+
+  try {
+
+    await refreshData();
+
+    const backup = {
+
+      application: "Memory Lane",
+
+      version: 1,
+
+      exportedAt: new Date().toISOString(),
+
+      memories: [],
+
+      letters
+
+    };
+
+    for (const memory of memories) {
+
+      const copy = {
+        ...memory,
+        photos: []
+      };
+
+      for (const photo of memory.photos) {
+
+        copy.photos.push({
+
+          ...photo,
+
+          blob: await blobToDataURL(photo.blob)
+
+        });
+
+      }
+
+      backup.memories.push(copy);
+
+    }
+
+    const file = new Blob(
+      [JSON.stringify(backup)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(file);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+      "memory-lane-backup-" + localDate() + ".json";
+
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+    status.textContent = "Backup creato! Conserva il file in un luogo sicuro.";
+
+  } catch (error) {
+
+    status.textContent =
+      "Errore durante la creazione del backup.";
+
+  }
+
+});
+
+$("importButton").addEventListener("click", async () => {
+
+  const file = $("importBackup").files[0];
+
+  if (!file) {
+
+    $("backupStatus").textContent =
+      "Seleziona prima un file di backup.";
+
+    return;
+
+  }
+
+  if (!confirm("Vuoi aggiungere i ricordi contenuti nel backup?")) return;
+
+  try {
+
+    const backup = JSON.parse(await file.text());
+
+    if (
+      backup.application !== "Memory Lane" ||
+      !Array.isArray(backup.memories) ||
+      !Array.isArray(backup.letters)
+    ) {
+
+      throw new Error("Backup non valido");
+
+    }
+
+    for (const memory of backup.memories) {
+
+      for (const photo of memory.photos) {
+
+        if (typeof photo.blob === "string") {
+          photo.blob = dataURLToBlob(photo.blob);
+        }
+
+      }
+
+      await saveRecord("memories", memory);
+
+    }
+
+    for (const letter of backup.letters) {
+
+      await saveRecord("letters", letter);
+
+    }
+
+    await refreshData();
+
+    $("backupStatus").textContent =
+      "Backup ripristinato correttamente!";
+
+  } catch (error) {
+
+    $("backupStatus").textContent =
+      "Impossibile leggere il backup. Controlla che il file sia corretto.";
+
+  }
+
+});
+
+/* AVVIO */
+
+async function initialize() {
+
+  try {
+
+    await openDatabase();
+
+    await refreshData();
+
+    $("memoryDate").value = localDate();
+
+    $("memoryTime").value = localTime();
+
+    $("letterDate").value = localDate();
+
+  } catch (error) {
+
+    alert(
+      "Non è stato possibile inizializzare Memory Lane. Ricarica la pagina e riprova."
+    );
+
+  }
+
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
+```
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#191817">
+<title>Memory Lane</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+--bg:#191817;
+--panel:#242220;
+--paper:#302c27;
+--gold:#c5a66a;
+--lightgold:#e4cf9e;
+--text:#eee7dc;
+--muted:#a99d8d;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Georgia,serif;
+}
+
+button,input,textarea,select{font:inherit}
+
+button{
+background:var(--gold);
+color:#211d18;
+border:0;
+border-radius:8px;
+padding:12px 17px;
+cursor:pointer;
+}
+
+button:active{opacity:.7}
+
+.secondary{
+background:#39342e;
+color:var(--lightgold);
+border:1px solid #806b48;
+}
+
+.hidden{display:none!important}
+
+/* COPERTINA */
+
+#cover{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:22px;
+background:
+radial-gradient(ellipse at center,#383129 0%,#211f1c 55%,#151413 100%);
+}
+
+.book-cover{
+position:relative;
+width:min(440px,100%);
+min-height:610px;
+padding:45px 25px;
+border:2px solid var(--gold);
+outline:1px solid #806b48;
+outline-offset:7px;
+background:linear-gradient(145deg,#292622,#191817);
+box-shadow:0 20px 70px #000;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.cover-flower{
+color:var(--lightgold);
+font-size:65px;
+margin:20px;
+text-shadow:0 0 20px #c5a66a55;
+}
+
+.cover-title{
+font-size:43px;
+letter-spacing:5px;
+color:var(--lightgold);
+margin:10px 0;
+}
+
+.cover-subtitle{
+font-size:13px;
+letter-spacing:4px;
+color:var(--muted);
+}
+
+.cover-line{
+width:110px;
+height:1px;
+background:var(--gold);
+margin:28px;
+}
+
+#openDiary{
+margin-top:35px;
+padding:16px 35px;
+letter-spacing:2px;
+background:transparent;
+border:1px solid var(--gold);
+color:var(--lightgold);
+font-size:13px;
+}
+
+#openDiary:hover{background:#c5a66a22}
+
+/* DIARIO */
+
+#app{max-width:950px;margin:auto;padding:18px}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+border-bottom:1px solid #62533d;
+padding:12px 0 18px;
+}
+
+.logo{
+color:var(--lightgold);
+letter-spacing:3px;
+font-size:19px;
+}
+
+nav{
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+margin:20px 0;
+}
+
+nav button{
+font-size:12px;
+padding:10px 12px;
+}
+
+.section-title{
+color:var(--lightgold);
+font-size:25px;
+font-weight:normal;
+}
+
+.intro{
+color:var(--muted);
+font-style:italic;
+line-height:1.7;
+}
+
+.panel{
+background:var(--panel);
+border:1px solid #514431;
+border-radius:12px;
+padding:20px;
+margin:18px 0;
+}
+
+input,textarea,select{
+width:100%;
+background:#191817;
+border:1px solid #66563d;
+border-radius:7px;
+color:var(--text);
+padding:12px;
+margin:7px 0 15px;
+}
+
+textarea{min-height:100px;resize:vertical}
+
+label{
+display:block;
+color:var(--lightgold);
+font-size:13px;
+}
+
+.memory-list{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:15px;
+}
+
+.memory-card{
+background:#292622;
+border:1px solid #66563d;
+border-radius:10px;
+overflow:hidden;
+cursor:pointer;
+}
+
+.memory-card img{
+width:100%;
+height:190px;
+object-fit:cover;
+}
+
+.memory-info{padding:15px}
+
+.memory-info h3{
+color:var(--lightgold);
+font-weight:normal;
+margin:5px 0;
+}
+
+.memory-info p{
+color:var(--muted);
+font-size:13px;
+line-height:1.5;
+}
+
+.empty{
+text-align:center;
+padding:45px 15px;
+color:var(--muted);
+font-style:italic;
+}
+
+.toolbar{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin:15px 0;
+}
+
+.toolbar button{font-size:12px;padding:10px}
+
+.month-heading{
+color:var(--gold);
+border-bottom:1px solid #66563d;
+padding-bottom:10px;
+margin-top:30px;
+}
+
+/* MODULO RICORDO */
+
+#memoryForm{
+display:none;
+}
+
+#memoryForm.active{display:block}
+
+/* PAGINA DEL DIARIO */
+
+#pageModal{
+position:fixed;
+inset:0;
+z-index:20;
+background:#111;
+overflow:auto;
+padding:12px;
+}
+
+.page-content{
+  max-width:850px;
+margin:15px auto;
+background:#292622;
+border:1px solid var(--gold);
+padding:18px;
+min-height:90vh;
+}
+
+.page-header{
+text-align:center;
+border-bottom:1px solid #806b48;
+padding-bottom:15px;
+}
+
+.page-header h2{
+color:var(--lightgold);
+font-weight:normal;
+}
+
+#photoStage{
+position:relative;
+width:100%;
+height:540px;
+overflow:hidden;
+background:
+radial-gradient(ellipse,#38332c,#24211e);
+border:1px solid #66563d;
+margin:20px 0;
+touch-action:pan-y;
+}
+
+.photo-item{
+position:absolute;
+background:#eee7dc;
+padding:7px 7px 24px;
+box-shadow:0 5px 18px #0009;
+touch-action:none;
+user-select:none;
+}
+
+.photo-item img{
+width:100%;
+height:100%;
+object-fit:cover;
+pointer-events:none;
+}
+
+.photo-controls{
+position:absolute;
+bottom:-23px;
+left:0;
+display:flex;
+gap:3px;
+}
+
+.photo-controls button{
+font-family:Arial,sans-serif;
+font-size:11px;
+padding:4px 7px;
+border-radius:3px;
+}
+
+#drawCanvas{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+touch-action:none;
+}
+
+#drawCanvas.active{
+pointer-events:auto;
+touch-action:none;
+}
+
+#pageText{
+color:var(--text);
+line-height:1.8;
+white-space:pre-wrap;
+margin:20px 0;
+}
+
+#pageSong{
+color:var(--lightgold);
+font-style:italic;
+}
+
+/* LETTERE */
+
+.letter-card{
+padding:18px;
+background:#292622;
+border-left:2px solid var(--gold);
+margin:12px 0;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+color:#857966;
+padding:35px 10px;
+font-size:12px;
+letter-spacing:2px;
+}
+
+@media(max-width:500px){
+.cover-title{font-size:32px}
+#photoStage{height:470px}
+#app{padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- COPERTINA -->
+
+<section id="cover">
+<div class="book-cover">
+<div class="cover-flower">❀</div>
+<div class="cover-subtitle">A COLLECTION OF LITTLE MOMENTS</div>
+<h1 class="cover-title">MEMORY<br>LANE</h1>
+<div class="cover-line"></div>
+<p class="intro">Some moments deserve to stay forever.</p>
+<div class="cover-flower">✿</div>
+<button id="openDiary">OPEN MY DIARY</button>
+</div>
+</section>
+
+<!-- APPLICAZIONE -->
+
+<main id="app" class="hidden">
+
+<header class="topbar">
+<div class="logo">✧ MEMORY LANE</div>
+<button class="secondary" id="backCover">Copertina</button>
+</header>
+
+<nav>
+<button id="homeTab">Ricordi</button>
+<button id="addTab">+ Nuovo ricordo</button>
+<button id="monthTab">Mesi</button>
+<button id="randomTab">Ricordo casuale</button>
+<button id="lettersTab">Lettere al futuro</button>
+<button id="backupTab">Backup</button>
+</nav>
+
+<!-- RICORDI -->
+
+<section id="homeSection">
+<h2 class="section-title">My memories</h2>
+<p class="intro">Ogni fotografia custodisce un piccolo pezzo della tua vita.</p>
+
+<input id="searchMemory" placeholder="Cerca un ricordo...">
+
+<div id="memoryList" class="memory-list"></div>
+</section>
+
+<!-- NUOVO RICORDO -->
+
+<section id="addSection" class="hidden">
+
+<h2 class="section-title">A new memory</h2>
+<p class="intro">Conserva qui un momento che vuoi ricordare.</p>
+
+<form id="memoryForm" class="panel active">
+
+<label>Titolo del ricordo</label>
+<input id="memoryTitle" placeholder="Un giorno speciale...">
+
+<label>Data e ora</label>
+<input id="memoryDate" type="datetime-local" required>
+
+<label>Fotografie (puoi selezionarne quante vuoi)</label>
+<input id="memoryPhotos" type="file" accept="image/*" multiple required>
+
+<label>Il tuo pensiero</label>
+<textarea id="memoryDescription" placeholder="Che cosa stava succedendo?"></textarea>
+
+<label>Come ti sentivi?</label>
+<select id="memoryMood">
+<option value="">Scegli un'emozione</option>
+<option>Felice</option>
+<option>Serena</option>
+<option>Emozionata</option>
+<option>Nostalgica</option>
+<option>Grata</option>
+<option>Triste</option>
+<option>Innamorata</option>
+<option>Libera</option>
+<option>Altro</option>
+</select>
+
+<label>La canzone del momento</label>
+<input id="songTitle" placeholder="Titolo della canzone">
+<label>Artista</label>
+<input id="songArtist" placeholder="Nome dell'artista">
+
+<label>Link alla canzone</label>
+<input id="songLink" type="url" placeholder="https://...">
+
+<button type="submit">Salva nel diario ✧</button>
+</form>
+</section>
+
+<!-- MESI -->
+
+<section id="monthSection" class="hidden">
+<h2 class="section-title">A year of memories</h2>
+<p class="intro">Sfoglia i tuoi ricordi mese dopo mese.</p>
+
+<label>Seleziona un mese</label>
+<select id="monthSelect">
+<option value="">Tutti i mesi</option>
+</select>
+
+<div id="monthList" class="memory-list"></div>
+</section>
+
+<!-- LETTERE -->
+
+<section id="lettersSection" class="hidden">
+<h2 class="section-title">Letters to my future self</h2>
+<p class="intro">Parole da lasciare a te stessa, da ritrovare un giorno.</p>
+
+<div class="panel">
+<label>Titolo della lettera</label>
+<input id="letterTitle" placeholder="Dear future me...">
+
+<label>Quando vuoi riaprirla?</label>
+<input id="letterDate" type="date">
+
+<label>La tua lettera</label>
+<textarea id="letterText" placeholder="Scrivi tutto quello che vuoi ricordare..."></textarea>
+
+<button id="saveLetter">Sigilla la lettera ✧</button>
+</div>
+
+<div id="letterList"></div>
+</section>
+
+<!-- BACKUP -->
+
+<section id="backupSection" class="hidden">
+<h2 class="section-title">Your memories, safe</h2>
+<p class="intro">Crea una copia dei tuoi ricordi per conservarli anche se cambi dispositivo.</p>
+
+<div class="panel">
+<h3>Esporta il diario</h3>
+<p class="intro">Salva fotografie, ricordi, lettere e decorazioni in un unico file.</p>
+<button id="exportBackup">Esporta backup</button>
+</div>
+
+<div class="panel">
+<h3>Ripristina il diario</h3>
+<p class="intro">Importa un backup precedentemente creato. I dati attuali verranno sostituiti.</p>
+<input id="importFile" type="file" accept=".json,application/json">
+<button id="importBackup">Ripristina backup</button>
+</div>
+</section>
+
+<footer>
+MEMORY LANE · MADE OF MEMORIES
+</footer>
+</main>
+
+<!-- PAGINA DEL SINGOLO RICORDO -->
+
+<section id="pageModal" class="hidden">
+<div class="page-content">
+
+<div class="toolbar">
+<button class="secondary" id="closePage">← Torna al diario</button>
+<button id="penButton">✎ Scrivi a mano</button>
+<button class="secondary" id="eraseButton">Gomma</button>
+<button class="secondary" id="clearDrawing">Cancella scrittura</button>
+<button class="secondary" id="addMorePhotos">+ Foto</button>
+<button id="savePage">Salva pagina</button>
+</div>
+
+<div class="toolbar">
+<label>Colore penna
+<input id="penColor" type="color" value="#d6b66e">
+</label>
+<label>Spessore
+<input id="penWidth" type="range" min="1" max="12" value="3">
+</label>
+</div>
+
+<div class="page-header">
+<h2 id="pageTitle"></h2>
+<p id="pageDate"></p>
+</div>
+
+<div id="photoStage">
+<canvas id="drawCanvas"></canvas>
+</div>
+
+<div id="pageText"></div>
+<p id="pageMood"></p>
+<p id="pageSong"></p>
+
+<div class="toolbar">
+<button class="secondary" id="editMemory">Modifica ricordo</button>
+<button class="secondary" id="deleteMemory">Elimina ricordo</button>
+</div>
+
+</div>
+</section>
+
+<input id="extraPhotos" type="file" accept="image/*" multiple hidden>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let db;
+let memories = [];
+let letters = [];
+let currentMemory = null;
+let penMode = false;
+let eraserMode = false;
+let drawing = false;
+let currentStroke = null;
+let photoObjectUrls = [];
+let galleryUrls = [];
+
+const DB_NAME = "MemoryLaneDatabase";
+const DB_VERSION = 1;
+
+function openDB(){
+return new Promise((resolve,reject)=>{
+const request=indexedDB.open(DB_NAME,DB_VERSION);
+
+request.onupgradeneeded=()=>{
+const database=request.result;
+if(!database.objectStoreNames.contains("memories")){
+database.createObjectStore("memories",{keyPath:"id",autoIncrement:true});
+}
+if(!database.objectStoreNames.contains("letters")){
+  database.createObjectStore("letters",{keyPath:"id",autoIncrement:true});
+}
+};
+
+request.onsuccess=()=>{db=request.result;resolve(db)};
+request.onerror=()=>reject(request.error);
+});
+}
+
+function getAll(store){
+return new Promise((resolve,reject)=>{
+const tx=db.transaction(store,"readonly");
+const request=tx.objectStore(store).getAll();
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error);
+});
+}
+
+function addRecord(store,data){
+return new Promise((resolve,reject)=>{
+const tx=db.transaction(store,"readwrite");
+const request=tx.objectStore(store).add(data);
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error);
+});
+}
+
+function updateRecord(store,data){
+return new Promise((resolve,reject)=>{
+const tx=db.transaction(store,"readwrite");
+tx.objectStore(store).put(data);
+tx.oncomplete=resolve;
+tx.onerror=()=>reject(tx.error);
+});
+}
+
+function deleteRecord(store,id){
+return new Promise((resolve,reject)=>{
+const tx=db.transaction(store,"readwrite");
+tx.objectStore(store).delete(id);
+tx.oncomplete=resolve;
+tx.onerror=()=>reject(tx.error);
+});
+}
+
+function formatDate(value){
+return new Date(value).toLocaleString("it-IT",{
+day:"numeric",
+month:"long",
+year:"numeric",
+hour:"2-digit",
+minute:"2-digit"
+});
+}
+
+function localDateTime(){
+const d=new Date();
+d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+return d.toISOString().slice(0,16);
+}
+
+function showSection(id){
+["homeSection","addSection","monthSection","lettersSection","backupSection"]
+.forEach(section=>$(section).classList.add("hidden"));
+$(id).classList.remove("hidden");
+}
+
+function revokeUrls(list){
+list.forEach(url=>URL.revokeObjectURL(url));
+list.length=0;
+}
+
+$("openDiary").onclick=()=>{
+$("cover").classList.add("hidden");
+$("app").classList.remove("hidden");
+loadEverything();
+};
+
+$("backCover").onclick=()=>{
+$("app").classList.add("hidden");
+$("cover").classList.remove("hidden");
+};
+
+$("homeTab").onclick=()=>{
+showSection("homeSection");
+renderMemories();
+};
+
+$("addTab").onclick=()=>{
+showSection("addSection");
+$("memoryDate").value=localDateTime();
+};
+
+$("monthTab").onclick=()=>{
+showSection("monthSection");
+renderMonths();
+};
+
+$("randomTab").onclick=async()=>{
+if(!memories.length)await loadEverything();
+if(!memories.length){alert("Non hai ancora ricordi.");return;}
+const item=memories[Math.floor(Math.random()*memories.length)];
+openMemory(item.id);
+};
+
+$("lettersTab").onclick=()=>{
+showSection("lettersSection");
+renderLetters();
+};
+
+$("backupTab").onclick=()=>showSection("backupSection");
+
+async function loadEverything(){
+memories=await getAll("memories");
+letters=await getAll("letters");
+memories.sort((a,b)=>a.date.localeCompare(b.date));
+renderMemories();
+renderMonths();
+renderLetters();
+}
+
+function createMemoryCard(memory){
+const card=document.createElement("article");
+card.className="memory-card";
+
+if(memory.photos.length){
+const img=document.createElement("img");
+const url=URL.createObjectURL(memory.photos[0].blob);
+galleryUrls.push(url);
+img.src=url;
+img.alt="Fotografia di "+(memory.title||"un ricordo");
+card.appendChild(img);
+}
+
+const info=document.createElement("div");
+info.className="memory-info";
+
+const title=document.createElement("h3");
+title.textContent=memory.title||"Untitled memory";
+
+const date=document.createElement("p");
+date.textContent=formatDate(memory.date);
+
+const description=document.createElement("p");
+description.textContent=memory.description||"Un momento da ricordare.";
+
+info.append(title,date,description);
+
+if(memory.songTitle){
+const song=document.createElement("p");
+song.textContent="♫ "+memory.songTitle+
+(memory.songArtist?" · "+memory.songArtist:"");
+info.appendChild(song);
+}
+
+card.appendChild(info);
+card.onclick=()=>openMemory(memory.id);
+return card;
+}
+
+function renderMemories(){
+  revokeUrls(galleryUrls);
+const list=$("memoryList");
+list.replaceChildren();
+
+const query=$("searchMemory").value.toLowerCase();
+
+const filtered=memories.filter(memory=>
+(memory.title||"").toLowerCase().includes(query)||
+(memory.description||"").toLowerCase().includes(query)||
+(memory.songTitle||"").toLowerCase().includes(query)
+);
+
+if(!filtered.length){
+list.innerHTML='<div class="empty">Your story begins with a single photograph. ✧</div>';
+return;
+}
+
+filtered.forEach(memory=>list.appendChild(createMemoryCard(memory)));
+}
+
+$("searchMemory").addEventListener("input",renderMemories);
+
+$("memoryForm").onsubmit=async event=>{
+event.preventDefault();
+
+const files=Array.from($("memoryPhotos").files);
+
+if(!files.length){
+alert("Aggiungi almeno una fotografia.");
+return;
+}
+
+const photos=files.filter(file=>file.type.startsWith("image/"))
+.map((file,index)=>({
+name:file.name,
+blob:file,
+x:20+(index%3)*155,
+y:20+Math.floor(index/3)*190,
+w:135,
+h:155,
+rotation:(Math.random()*6)-3
+}));
+
+const memory={
+title:$("memoryTitle").value.trim(),
+date:$("memoryDate").value,
+description:$("memoryDescription").value,
+mood:$("memoryMood").value,
+songTitle:$("songTitle").value.trim(),
+songArtist:$("songArtist").value.trim(),
+songLink:$("songLink").value.trim(),
+photos,
+strokes:[]
+};
+
+try{
+await addRecord("memories",memory);
+$("memoryForm").reset();
+$("memoryDate").value=localDateTime();
+await loadEverything();
+showSection("homeSection");
+alert("Il tuo ricordo è stato conservato. ✧");
+}catch(error){
+alert("Non è stato possibile salvare il ricordo. Controlla lo spazio disponibile.");
+}
+};
+
+/* MESI */
+
+function renderMonths(){
+const select=$("monthSelect");
+const previous=select.value;
+select.replaceChildren();
+
+const all=document.createElement("option");
+all.value="";
+all.textContent="Tutti i mesi";
+select.appendChild(all);
+
+const months=[...new Set(memories.map(m=>m.date.slice(0,7)))];
+
+months.sort();
+
+months.forEach(month=>{
+const option=document.createElement("option");
+option.value=month;
+option.textContent=new Date(month+"-01T12:00:00").toLocaleDateString("it-IT",{
+month:"long",year:"numeric"
+});
+select.appendChild(option);
+});
+
+select.value=previous;
+renderMonthList();
+}
+
+function renderMonthList(){
+revokeUrls(galleryUrls);
+const list=$("monthList");
+list.replaceChildren();
+
+const month=$("monthSelect").value;
+
+const selected=memories.filter(memory=>
+!month||memory.date.slice(0,7)===month
+);
+
+if(!selected.length){
+list.innerHTML='<div class="empty">Nessun ricordo in questo mese.</div>';
+return;
+}
+
+selected.forEach(memory=>list.appendChild(createMemoryCard(memory)));
+}
+
+$("monthSelect").onchange=renderMonthList;
+
+/* PAGINA RICORDO */
+
+async function openMemory(id){
+memories=await getAll("memories");
+currentMemory=memories.find(m=>m.id===id);
+if(!currentMemory)return;
+
+$("pageModal").classList.remove("hidden");
+$("pageTitle").textContent=currentMemory.title||"A little memory";
+$("pageDate").textContent=formatDate(currentMemory.date);
+$("pageText").textContent=currentMemory.description||"";
+$("pageMood").textContent=currentMemory.mood?"Mood: "+currentMemory.mood:"";
+
+$("pageSong").replaceChildren();
+
+if(currentMemory.songTitle){
+const text=document.createTextNode("♫ "+currentMemory.songTitle+
+(currentMemory.songArtist?" · "+currentMemory.songArtist:" "));
+$("pageSong").appendChild(text);
+
+if(currentMemory.songLink){
+const link=document.createElement("a");
+link.href=currentMemory.songLink;
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.textContent="Ascolta la canzone";
+link.style.color="#e4cf9e";
+$("pageSong").appendChild(document.createElement("br"));
+$("pageSong").appendChild(link);
+}
+}
+
+penMode=false;
+eraserMode=false;
+$("penButton").textContent="✎ Scrivi a mano";
+$("drawCanvas").classList.remove("active");
+
+await renderPagePhotos();
+  setupCanvas();
+renderDrawing();
+}
+
+async function renderPagePhotos(){
+const stage=$("photoStage");
+
+stage.querySelectorAll(".photo-item").forEach(el=>el.remove());
+revokeUrls(photoObjectUrls);
+
+currentMemory.photos.forEach((photo,index)=>{
+const wrapper=document.createElement("div");
+wrapper.className="photo-item";
+
+wrapper.style.left=(photo.x??20)+"px";
+wrapper.style.top=(photo.y??20)+"px";
+wrapper.style.width=(photo.w??135)+"px";
+wrapper.style.height=(photo.h??155)+"px";
+wrapper.style.transform="rotate("+(photo.rotation||0)+"deg)";
+
+const img=document.createElement("img");
+const url=URL.createObjectURL(photo.blob);
+photoObjectUrls.push(url);
+img.src=url;
+wrapper.appendChild(img);
+
+const controls=document.createElement("div");
+controls.className="photo-controls";
+
+const rotate=makeControl("↻",()=>{
+photo.rotation=(photo.rotation||0)+10;
+wrapper.style.transform="rotate("+photo.rotation+"deg)";
+});
+
+const bigger=makeControl("+",()=>{
+photo.w=Math.min(photo.w+15,280);
+photo.h=Math.min(photo.h+15,300);
+wrapper.style.width=photo.w+"px";
+wrapper.style.height=photo.h+"px";
+});
+
+const smaller=makeControl("−",()=>{
+photo.w=Math.max(photo.w-15,65);
+photo.h=Math.max(photo.h-15,80);
+wrapper.style.width=photo.w+"px";
+wrapper.style.height=photo.h+"px";
+});
+
+const remove=makeControl("×",()=>{
+currentMemory.photos.splice(index,1);
+renderPagePhotos();
+});
+
+controls.append(rotate,bigger,smaller,remove);
+wrapper.appendChild(controls);
+
+wrapper.addEventListener("pointerdown",event=>{
+if(event.target.tagName==="BUTTON"||penMode)return;
+
+event.preventDefault();
+
+const startX=event.clientX;
+const startY=event.clientY;
+const initialX=photo.x??20;
+const initialY=photo.y??20;
+
+wrapper.setPointerCapture(event.pointerId);
+
+const move=e=>{
+const rect=stage.getBoundingClientRect();
+photo.x=Math.max(0,Math.min(rect.width-photo.w,initialX+e.clientX-startX));
+photo.y=Math.max(0,Math.min(rect.height-photo.h,initialY+e.clientY-startY));
+wrapper.style.left=photo.x+"px";
+wrapper.style.top=photo.y+"px";
+};
+
+const stop=()=>{
+wrapper.removeEventListener("pointermove",move);
+wrapper.removeEventListener("pointerup",stop);
+wrapper.removeEventListener("pointercancel",stop);
+};
+
+wrapper.addEventListener("pointermove",move);
+wrapper.addEventListener("pointerup",stop);
+wrapper.addEventListener("pointercancel",stop);
+});
+
+stage.appendChild(wrapper);
+});
+}
+
+function makeControl(text,callback){
+const button=document.createElement("button");
+button.type="button";
+button.textContent=text;
+button.addEventListener("click",event=>{
+event.stopPropagation();
+callback();
+});
+return button;
+}
+
+/* PENNA E DISEGNO */
+
+function setupCanvas(){
+const canvas=$("drawCanvas");
+const rect=canvas.getBoundingClientRect();
+const ratio=window.devicePixelRatio||1;
+
+canvas.width=Math.max(1,Math.round(rect.width*ratio));
+canvas.height=Math.max(1,Math.round(rect.height*ratio));
+
+const ctx=canvas.getContext("2d");
+ctx.setTransform(ratio,0,0,ratio,0,0);
+}
+
+function renderDrawing(){
+const canvas=$("drawCanvas");
+const ctx=canvas.getContext("2d");
+const rect=canvas.getBoundingClientRect();
+const ratio=window.devicePixelRatio||1;
+
+ctx.clearRect(0,0,rect.width,rect.height);
+
+(currentMemory?.strokes||[]).forEach(stroke=>{
+if(!stroke.points.length)return;
+
+ctx.save();
+ctx.globalCompositeOperation=stroke.erase?"destination-out":"source-over";
+ctx.strokeStyle=stroke.color;
+ctx.lineWidth=stroke.width;
+ctx.lineCap="round";
+ctx.lineJoin="round";
+
+ctx.beginPath();
+ctx.moveTo(stroke.points[0].x,stroke.points[0].y);
+
+stroke.points.slice(1).forEach(point=>{
+ctx.lineTo(point.x,point.y);
+});
+
+if(stroke.points.length===1){
+ctx.lineTo(stroke.points[0].x+0.1,stroke.points[0].y+0.1);
+}
+
+ctx.stroke();
+ctx.restore();
+});
+}
+
+$("penButton").onclick=()=>{
+penMode=!penMode;
+eraserMode=false;
+  $("drawCanvas").classList.toggle("active",penMode);
+$("penButton").textContent=penMode?"✎ Penna attiva":"✎ Scrivi a mano";
+};
+
+$("eraseButton").onclick=()=>{
+penMode=true;
+eraserMode=true;
+$("drawCanvas").classList.add("active");
+$("penButton").textContent="✎ Gomma attiva";
+};
+
+$("clearDrawing").onclick=()=>{
+if(!confirm("Vuoi cancellare tutti i disegni di questa pagina?"))return;
+currentMemory.strokes=[];
+renderDrawing();
+};
+
+const canvas=$("drawCanvas");
+
+canvas.addEventListener("pointerdown",event=>{
+if(!penMode||!currentMemory)return;
+
+event.preventDefault();
+canvas.setPointerCapture(event.pointerId);
+
+const rect=canvas.getBoundingClientRect();
+
+drawing=true;
+currentStroke={
+color:$("penColor").value,
+width:Number($("penWidth").value),
+erase:eraserMode,
+points:[{
+x:event.clientX-rect.left,
+y:event.clientY-rect.top
+}]
+};
+
+currentMemory.strokes.push(currentStroke);
+renderDrawing();
+});
+
+canvas.addEventListener("pointermove",event=>{
+if(!drawing||!currentStroke)return;
+
+event.preventDefault();
+const rect=canvas.getBoundingClientRect();
+
+currentStroke.points.push({
+x:event.clientX-rect.left,
+y:event.clientY-rect.top
+});
+
+renderDrawing();
+});
+
+function stopDrawing(){
+drawing=false;
+currentStroke=null;
+}
+
+canvas.addEventListener("pointerup",stopDrawing);
+canvas.addEventListener("pointercancel",stopDrawing);
+
+$("savePage").onclick=async()=>{
+try{
+await updateRecord("memories",currentMemory);
+alert("Pagina salvata! ✧");
+}catch(error){
+alert("Errore nel salvataggio della pagina.");
+}
+};
+
+$("closePage").onclick=async()=>{
+if(currentMemory){
+await updateRecord("memories",currentMemory);
+}
+$("pageModal").classList.add("hidden");
+revokeUrls(photoObjectUrls);
+await loadEverything();
+};
+
+/* AGGIUNGERE FOTO ALLA PAGINA */
+
+$("addMorePhotos").onclick=()=>$("extraPhotos").click();
+
+$("extraPhotos").onchange=async event=>{
+const files=Array.from(event.target.files||[]);
+
+for(const file of files){
+if(!file.type.startsWith("image/"))continue;
+
+currentMemory.photos.push({
+name:file.name,
+blob:file,
+x:30,
+y:30,
+w:135,
+h:155,
+rotation:0
+});
+}
+
+await renderPagePhotos();
+event.target.value="";
+};
+
+/* MODIFICA E CANCELLAZIONE */
+
+$("editMemory").onclick=()=>{
+$("pageModal").classList.add("hidden");
+showSection("addSection");
+
+$("memoryTitle").value=currentMemory.title||"";
+$("memoryDate").value=currentMemory.date;
+$("memoryDescription").value=currentMemory.description||"";
+$("memoryMood").value=currentMemory.mood||"";
+$("songTitle").value=currentMemory.songTitle||"";
+$("songArtist").value=currentMemory.songArtist||"";
+$("songLink").value=currentMemory.songLink||"";
+
+$("memoryForm").onsubmit=async event=>{
+event.preventDefault();
+
+currentMemory.title=$("memoryTitle").value;
+currentMemory.date=$("memoryDate").value;
+currentMemory.description=$("memoryDescription").value;
+currentMemory.mood=$("memoryMood").value;
+currentMemory.songTitle=$("songTitle").value;
+currentMemory.songArtist=$("songArtist").value;
+currentMemory.songLink=$("songLink").value;
+
+const files=Array.from($("memoryPhotos").files);
+for(const file of files){
+currentMemory.photos.push({
+name:file.name,blob:file,x:30,y:30,w:135,h:155,rotation:0
+});
+}
+
+await updateRecord("memories",currentMemory);
+$("memoryForm").reset();
+$("memoryPhotos").value="";
+$("memoryForm").onsubmit=originalSubmit;
+await loadEverything();
+showSection("homeSection");
+alert("Ricordo aggiornato!");
+};
+
+};
+
+const originalSubmit=$("memoryForm").onsubmit;
+
+$("deleteMemory").onclick=async()=>{
+if(!confirm("Vuoi eliminare definitivamente questo ricordo?"))return;
+await deleteRecord("memories",currentMemory.id);
+$("pageModal").classList.add("hidden");
+revokeUrls(photoObjectUrls);
+await loadEverything();
+};
+
+/* LETTERE AL FUTURO */
+
+$("saveLetter").onclick=async()=>{
+const title=$("letterTitle").value.trim();
+  const date=$("letterDate").value;
+const text=$("letterText").value.trim();
+
+if(!title||!date||!text){
+alert("Completa tutti i campi della lettera.");
+return;
+}
+
+await addRecord("letters",{
+title,date,text,created:new Date().toISOString()
+});
+
+$("letterTitle").value="";
+$("letterDate").value="";
+$("letterText").value="";
+
+await renderLetters();
+alert("La tua lettera è stata sigillata. 💌");
+};
+
+async function renderLetters(){
+letters=await getAll("letters");
+const list=$("letterList");
+list.replaceChildren();
+
+letters.sort((a,b)=>a.date.localeCompare(b.date));
+
+if(!letters.length){
+list.innerHTML='<div class="empty">Le tue lettere future appariranno qui.</div>';
+return;
+}
+
+letters.forEach(letter=>{
+const card=document.createElement("div");
+card.className="letter-card";
+
+const title=document.createElement("h3");
+title.textContent="✉ "+letter.title;
+
+const date=document.createElement("p");
+date.textContent="Da aprire: "+new Date(letter.date+"T12:00:00").toLocaleDateString("it-IT");
+
+card.append(title,date);
+
+if(letter.date<=new Date().toISOString().slice(0,10)){
+const text=document.createElement("p");
+text.textContent=letter.text;
+card.appendChild(text);
+}else{
+const locked=document.createElement("p");
+locked.textContent="Questa lettera è ancora sigillata. ✧";
+card.appendChild(locked);
+}
+
+list.appendChild(card);
+});
+}
+
+/* BACKUP COMPLETO */
+
+function bytesToBase64(bytes){
+let binary="";
+const chunk=0x8000;
+for(let i=0;i<bytes.length;i+=chunk){
+binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));
+}
+return btoa(binary);
+}
+
+async function blobToBase64(blob){
+return bytesToBase64(new Uint8Array(await blob.arrayBuffer()));
+}
+
+async function exportBackup(){
+const allMemories=await getAll("memories");
+const allLetters=await getAll("letters");
+
+const backup={
+app:"Memory Lane",
+version:1,
+memories:[],
+letters:allLetters
+};
+
+for(const memory of allMemories){
+const copy={...memory,photos:[]};
+
+for(const photo of memory.photos){
+copy.photos.push({
+...photo,
+blobData:await blobToBase64(photo.blob),
+blobType:photo.blob.type
+});
+delete copy.photos[copy.photos.length-1].blob;
+}
+
+backup.memories.push(copy);
+}
+
+const blob=new Blob([JSON.stringify(backup)],{
+type:"application/json"
+});
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="memory-lane-backup.json";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+$("exportBackup").onclick=async()=>{
+try{
+await exportBackup();
+}catch(error){
+alert("Errore durante la creazione del backup.");
+}
+};
+
+$("importBackup").onclick=async()=>{
+const file=$("importFile").files[0];
+if(!file){alert("Seleziona prima un file di backup.");return;}
+
+if(!confirm("Il ripristino sostituirà i dati attualmente presenti. Continuare?"))return;
+
+try{
+const backup=JSON.parse(await file.text());
+
+if(backup.app!=="Memory Lane"||!Array.isArray(backup.memories)){
+throw new Error("Backup non valido");
+}
+
+const restored=backup.memories.map(memory=>{
+const photos=memory.photos.map(photo=>{
+const binary=atob(photo.blobData);
+const bytes=new Uint8Array(binary.length);
+
+for(let i=0;i<binary.length;i++){
+bytes[i]=binary.charCodeAt(i);
+}
+
+const blob=new Blob([bytes],{type:photo.blobType||"image/jpeg"});
+const result={...photo,blob};
+delete result.blobData;
+delete result.blobType;
+return result;
+});
+
+return {...memory,photos};
+});
+
+const tx=db.transaction(["memories","letters"],"readwrite");
+
+tx.objectStore("memories").clear();
+tx.objectStore("letters").clear();
+
+restored.forEach(memory=>tx.objectStore("memories").put(memory));
+(backup.letters||[]).forEach(letter=>tx.objectStore("letters").put(letter));
+
+tx.oncomplete=async()=>{
+await loadEverything();
+alert("Il tuo diario è stato ripristinato! ✧");
+};
+
+tx.onerror=()=>alert("Errore durante il ripristino.");
+
+}catch(error){
+  alert("Il file selezionato non è un backup valido.");
+}
+};
+
+/* AVVIO */
+
+async function initialize(){
+try{
+await openDB();
+memories=await getAll("memories");
+letters=await getAll("letters");
+memories.sort((a,b)=>a.date.localeCompare(b.date));
+renderMemories();
+renderMonths();
+renderLetters();
+$("memoryDate").value=localDateTime();
+}catch(error){
+alert("Impossibile inizializzare il diario. Ricarica la pagina.");
+}
+}
+
+initialize();
+
+</script>
+</body>
+</html>
+```
